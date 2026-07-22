@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travis Pet | Hospital Veterinario, Spa Premium y Tienda</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Estilos CSS Personalizados Premium -->
+    <style>
+        :root {
+            --primary: #0d9488;       /* Teal elegante */
+            --primary-hover: #0f766e;
+            --secondary: #f59e0b;     /* Ámbar cálido para acentos */
+            --secondary-hover: #d97706;
+            --text-dark: #1e293b;     /* Pizarra oscuro para textos principales */
+            --text-muted: #64748b;    /* Gris suave para descripciones */
+            --bg-light: #f8fafc;      /* Fondo general ultra limpio */
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset general */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* --- HERO SECTION RECIENTE --- */
+        .hero {
+            padding: 140px 20px 80px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Botones Globales */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 148, 136, 0.4);
+        }
+
+        /* --- TÍTULOS DE SECCIÓN --- */
+        .title, .section-title {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .title span, .section-title span {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 10px;
+            background-color: #ccfbf1;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .title h2, .section-title h2 {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .title p, .section-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .container-fluid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- SERVICIOS PRINCIPALES --- */
+        .services {
+            background-color: var(--bg-white);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            padding: 35px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .service-card i {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background-color: #f0fdf4;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            height: 65px;
+            overflow: hidden;
+        }
+
+        .service-card a {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .service-card a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- ÁREA MÉDICA --- */
+        .medical {
+            background-color: var(--bg-light);
+        }
+
+        .medical-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .medical-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background-color: #e2e8f0;
+            min-height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=800&auto=format&fit=crop'); /* Placeholder premium de respaldo */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .medical-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .medical-info span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .medical-info h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .medical-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .medical-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .medical-list div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .medical-list i {
+            color: var(--primary);
+            background-color: #e6f4ea;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        /* --- SPA CANINO PREMIUM --- */
+        .spa-section {
+            background-color: var(--bg-white);
+        }
+
+        .spa-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .spa-card {
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .spa-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .spa-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #cbd5e1;
+        }
+
+        /* Fallback de imágenes decorativas online */
+        .spa-card:nth-child(1) img { background-image: url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=600'); background-size: cover; }
+        .spa-card:nth-child(2) img { background-image: url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=600'); background-size: cover; }
+        .spa-card:nth-child(3) img { background-image: url('https://images.unsplash.com/photo-1522008411630-ed1da341d478?q=80&w=600'); background-size: cover; }
+
+        .spa-info {
+            padding: 25px;
+        }
+
+        .spa-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .spa-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            height: 45px;
+            overflow: hidden;
+        }
+
+        .spa-info h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .spa-info ul {
+            margin-bottom: 20px;
+        }
+
+        .spa-info ul li {
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            color: var(--text-dark);
+        }
+
+        .btn-card {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-card:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* --- POR QUÉ ELEGIRNOS --- */
+        .why-us {
+            background-color: var(--bg-light);
+        }
+
+        .why-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .why-card {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .why-card i {
+            font-size: 30px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .why-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- TIENDA DE ROPA --- */
+        .shop {
+            background-color: var(--bg-white);
+        }
+
+        .shop-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--bg-white);
+        }
+
+        .discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary);
+            color: var(--bg-white);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: calc(var(--radius) - 4px);
+            margin-bottom: 15px;
+            background-color: #cbd5e1;
+        }
+
+        .product-card:nth-child(1) img { background-image: url('https://images.unsplash.com/photo-1541599540903-216a46ca1bf0?q=80&w=400'); background-size: cover; }
+        .product-card:nth-child(2) img { background-image: url('https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=400'); background-size: cover; }
+        .product-card:nth-child(3) img { background-image: url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=400'); background-size: cover; }
+        .product-card:nth-child(4) img { background-image: url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=400'); background-size: cover; }
+
+        .product-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .sizes {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background-color: var(--text-dark);
+            color: var(--bg-white);
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .buy-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* --- ACCESORIOS --- */
+        .accessories {
+            background-color: var(--bg-light);
+        }
+
+        .accessories-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .accessory {
+            background-color: var(--bg-white);
+            padding: 25px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .accessory i {
+            font-size: 24px;
+            color: var(--primary);
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .accessory h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .accessory p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- GALERÍA --- */
+        .gallery {
+            background-color: var(--bg-white);
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            background-color: #cbd5e1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Marcadores de posición de galería */
+        .gallery-item:nth-child(1) img { background-image: url('https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=500'); background-size: cover; }
+        .gallery-item:nth-child(2) img { background-image: url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=500'); background-size: cover; }
+        .gallery-item:nth-child(3) img { background-image: url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=500'); background-size: cover; }
+        .gallery-item:nth-child(4) img { background-image: url('https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?q=80&w=500'); background-size: cover; }
+        .gallery-item:nth-child(5) img { background-image: url('https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=500'); background-size: cover; }
+        .gallery-item:nth-child(6) img { background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=500'); background-size: cover; }
+
+        /* --- NUESTRO EQUIPO --- */
+        .team {
+            background-color: var(--bg-light);
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .team-card {
+            background-color: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-card img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary);
+            background-color: #e2e8f0;
+        }
+
+        .team-card:nth-child(1) img { background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=300'); background-size: cover; }
+        .team-card:nth-child(2) img { background-image: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=300'); background-size: cover; }
+        .team-card:nth-child(3) img { background-image: url('https://images.unsplash.com/photo-1594824813573-246434e3b96f?q=80&w=300'); background-size: cover; }
+        .team-card:nth-child(4) img { background-image: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=300'); background-size: cover; }
+
+        .team-card h3 {
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+        .team-card span {
+            display: block;
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .team-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACTO --- */
+        .contact {
+            background-color: var(--bg-white);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background-color: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .contact-info p i {
+            color: var(--primary);
+            font-size: 16px;
+            width: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            font-size: 14px;
+            color: var(--text-dark);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        form input:focus, form select:focus, form textarea:focus {
+            border-color: var(--primary);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        /* --- UBICACIÓN --- */
+        .location {
+            background-color: var(--bg-light);
+            padding-bottom: 0;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- BLOG --- */
+        .blog {
+            background-color: var(--bg-white);
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #cbd5e1;
+        }
+
+        .blog-card:nth-child(1) img { background-image: url('https://images.unsplash.com/photo-1541599540903-216a46ca1bf0?q=80&w=500'); background-size: cover; }
+        .blog-card:nth-child(2) img { background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=500'); background-size: cover; }
+        .blog-card:nth-child(3) img { background-image: url('https://images.unsplash.com/photo-1453223588026-c24232a5ec2a?q=80&w=500'); background-size: cover; }
+
+        .blog-card h3 {
+            font-size: 18px;
+            padding: 20px 20px 10px;
+            color: var(--text-dark);
+        }
+
+        .blog-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            padding: 0 20px 20px;
+        }
+
+        .blog-card a {
+            display: inline-block;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0 20px 20px;
+        }
+
+        .blog-card a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- BOTONES FLOTANTES --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: var(--bg-white);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        #scrollTop {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 999;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        #scrollTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollTop:hover {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            border-color: transparent;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 70px 0 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-col h2 {
+            color: var(--bg-white);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col h3 {
+            color: var(--bg-white);
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-col ul li {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            background-color: #1e293b;
+            color: var(--bg-white);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .medical-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: var(--shadow-md);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            .nav-menu.open {
+                max-height: 400px;
+            }
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-link {
+                display: block;
+                padding: 15px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!--====================================
+            BARRA DE NAVEGACIÓN
+    =====================================-->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-paw"></i> Travis Pet
+            </a>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#veterinaria" class="nav-link">Área Médica</a></li>
+                <li><a href="#spa" class="nav-link">Spa Premium</a></li>
+                <li><a href="#tienda" class="nav-link">Tienda</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!--====================================
+            SECCIÓN HERO PRINCIPAL
+    =====================================-->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Cuidado Integral y <span>Amor Real</span> para tu Mascota</h1>
+            <p>Hospital veterinario de alta tecnología, spa premium, moda y accesorios en un ambiente seguro las 24 horas del año.</p>
+            <a href="#contacto" class="btn">Agendar una Cita</a>
+        </div>
+    </section>
+
+    <!--====================================
+            SERVICIOS PRINCIPALES
+    =====================================-->
+    <section id="servicios" class="services">
+        <div class="title" data-aos="fade-up">
+            <span>Nuestros Servicios</span>
+            <h2>Todo lo que tu mascota necesita en un solo lugar</h2>
+            <p>
+                En Travis Pet contamos con personal altamente capacitado, equipos modernos y un ambiente seguro para brindar la mejor atención a tu compañero.
+            </p>
+        </div>
+
+        <div class="services-container">
+            <div class="service-card" data-aos="zoom-in">
+                <i class="fa-solid fa-shower"></i>
+                <h3>Baño Regular</h3>
+                <p>Incluye shampoo profesional, secado, perfume, cepillado y limpieza superficial.</p>
+                <a href="#spa">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fa-solid fa-spa"></i>
+                <h3>Baño de Ozono</h3>
+                <p>Ideal para mascotas con problemas de piel, alergias y mal olor.</p>
+                <a href="#spa">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fa-solid fa-scissors"></i>
+                <h3>Corte de Pelo</h3>
+                <p>Cortes según la raza, estilo personalizado y temporada.</p>
+                <a href="#spa">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fa-solid fa-ear-listen"></i>
+                <h3>Limpieza de Oídos</h3>
+                <p>Eliminación de suciedad y prevención de infecciones.</p>
+                <a href="#servicios">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in">
+                <i class="fa-solid fa-paw"></i>
+                <h3>Corte de Uñas</h3>
+                <p>Corte profesional para evitar molestias y lesiones.</p>
+                <a href="#servicios">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in">
+                <i class="fa-solid fa-tooth"></i>
+                <h3>Limpieza Dental</h3>
+                <p>Eliminación de placa bacteriana y cuidado bucal.</p>
+                <a href="#servicios">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in">
+                <i class="fa-solid fa-syringe"></i>
+                <h3>Vacunación</h3>
+                <p>Esquemas completos para perros y gatos de todas las edades.</p>
+                <a href="#servicios">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Emergencias 24 Horas</h3>
+                <p>Atención veterinaria inmediata los 365 días del año.</p>
+                <a href="#contacto">Más información <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+              ÁREA MÉDICA
+    =====================================-->
+    <section id="veterinaria" class="medical">
+        <div class="medical-container">
+            <div class="medical-image" data-aos="fade-right">
+                <img src="images/veterinario.jpg" alt="Veterinario">
+            </div>
+
+            <div class="medical-info" data-aos="fade-left">
+                <span>Área Médica</span>
+                <h2>Hospital Veterinario de Alta Tecnología</h2>
+                <p>Nuestro centro médico cuenta con equipos modernos para brindar diagnósticos rápidos y tratamientos eficaces.</p>
+
+                <div class="medical-list">
+                    <div><i class="fa-solid fa-check"></i> Consultas generales</div>
+                    <div><i class="fa-solid fa-check"></i> Radiografías Digitales</div>
+                    <div><i class="fa-solid fa-check"></i> Rayos X</div>
+                    <div><i class="fa-solid fa-check"></i> Ecografías</div>
+                    <div><i class="fa-solid fa-check"></i> Laboratorio Clínico</div>
+                    <div><i class="fa-solid fa-check"></i> Cirugías Especializadas</div>
+                    <div><i class="fa-solid fa-check"></i> Hospitalización</div>
+                    <div><i class="fa-solid fa-check"></i> Control Prenatal</div>
+                    <div><i class="fa-solid fa-check"></i> Medicina Preventiva</div>
+                    <div><i class="fa-solid fa-check"></i> Desparasitación</div>
+                    <div><i class="fa-solid fa-check"></i> Microchip de identificación</div>
+                    <div><i class="fa-solid fa-check"></i> Farmacia Veterinaria</div>
+                </div>
+
+                <a href="#contacto" class="btn">Agendar Consulta</a>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+                SPA CANINO PREMIUM
+    =====================================-->
+    <section id="spa" class="spa-section">
+        <div class="section-title" data-aos="fade-up">
+            <span>Spa Premium</span>
+            <h2>Consentimos a tu mejor amigo</h2>
+            <p>Nuestros tratamientos ayudan a mantener el pelaje saludable, eliminar malos olores y brindar relajación.</p>
+        </div>
+
+        <div class="spa-container">
+            <div class="spa-card" data-aos="fade-up">
+                <img src="images/bano-regular.jpg" alt="Baño Regular">
+                <div class="spa-info">
+                    <h3>Baño Regular</h3>
+                    <p>Shampoo profesional, secado, perfume, limpieza de patas y cepillado completo.</p>
+                    <h4>Precios</h4>
+                    <ul>
+                        <li><span>Pequeños:</span> <strong>$12</strong></li>
+                        <li><span>Medianos:</span> <strong>$18</strong></li>
+                        <li><span>Grandes:</span> <strong>$25</strong></li>
+                    </ul>
+                    <a href="#contacto" class="btn-card">Reservar</a>
+                </div>
+            </div>
+
+            <div class="spa-card" data-aos="fade-up" data-aos-delay="150">
+                <img src="images/ozono.jpg" alt="Baño de Ozono">
+                <div class="spa-info">
+                    <h3>Baño de Ozono</h3>
+                    <p>Recomendado para mascotas con alergias, hongos, dermatitis o piel sensible.</p>
+                    <h4>Precios</h4>
+                    <ul>
+                        <li><span>Pequeños:</span> <strong>$20</strong></li>
+                        <li><span>Medianos:</span> <strong>$28</strong></li>
+                        <li><span>Grandes:</span> <strong>$35</strong></li>
+                    </ul>
+                    <a href="#contacto" class="btn-card">Reservar</a>
+                </div>
+            </div>
+
+            <div class="spa-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="images/peluqueria.jpg" alt="Peluquería">
+                <div class="spa-info">
+                    <h3>Peluquería Canina</h3>
+                    <p>Cortes por raza, corte higiénico, desenredado y peinados personalizados.</p>
+                    <h4>Precios</h4>
+                    <ul>
+                        <li><span>Pequeños:</span> <strong>$15</strong></li>
+                        <li><span>Medianos:</span> <strong>$22</strong></li>
+                        <li><span>Grandes:</span> <strong>$30</strong></li>
+                    </ul>
+                    <a href="#contacto" class="btn-card">Reservar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+               ¿POR QUÉ ELEGIRNOS?
+    =====================================-->
+    <section class="why-us">
+        <div class="section-title" data-aos="fade-up">
+            <span>¿Por qué elegir Travis Pet?</span>
+            <h2>La mejor atención para tu mascota</h2>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card" data-aos="fade-up">
+                <i class="fa-solid fa-user-doctor"></i>
+                <h3>Veterinarios Especialistas</h3>
+                <p>Profesionales altamente capacitados en medicina veterinaria.</p>
+            </div>
+
+            <div class="why-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Atención 24 Horas</h3>
+                <p>Siempre disponibles para cualquier emergencia.</p>
+            </div>
+
+            <div class="why-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Amor por los Animales</h3>
+                <p>Cada mascota recibe atención personalizada y mucho cariño.</p>
+            </div>
+
+            <div class="why-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-award"></i>
+                <h3>Equipos Modernos</h3>
+                <p>Tecnología de última generación para diagnósticos precisos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+                TIENDA DE ROPA
+    =====================================-->
+    <section id="tienda" class="shop">
+        <div class="section-title" data-aos="fade-up">
+            <span>Tienda Travis Pet</span>
+            <h2>Moda para Mascotas</h2>
+            <p>Descubre nuestra colección de ropa, accesorios y productos diseñados para la comodidad y estilo de tu mejor amigo.</p>
+        </div>
+
+        <div class="shop-container">
+            <div class="product-card" data-aos="zoom-in">
+                <div class="discount">-15%</div>
+                <img src="images/ropa1.jpg" alt="Suéter Azul">
+                <h3>Suéter Azul Premium</h3>
+                <p class="price">$18.99</p>
+                <p class="sizes">Tallas: XS • S • M • L</p>
+                <button class="buy-btn">Comprar</button>
+            </div>
+
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="discount">Nuevo</div>
+                <img src="images/ropa2.jpg" alt="Impermeable">
+                <h3>Impermeable Canino</h3>
+                <p class="price">$24.99</p>
+                <p class="sizes">Tallas: S • M • L • XL</p>
+                <button class="buy-btn">Comprar</button>
+            </div>
+
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="discount">-20%</div>
+                <img src="images/ropa3.jpg" alt="Vestido">
+                <h3>Vestido Floral</h3>
+                <p class="price">$22.50</p>
+                <p class="sizes">Tallas: XS • S • M</p>
+                <button class="buy-btn">Comprar</button>
+            </div>
+
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="discount">Top</div>
+                <img src="images/ropa4.jpg" alt="Chaqueta">
+                <h3>Chaqueta Invierno</h3>
+                <p class="price">$29.90</p>
+                <p class="sizes">Tallas: M • L • XL</p>
+                <button class="buy-btn">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+                ACCESORIOS
+    =====================================-->
+    <section class="accessories">
+        <div class="section-title" data-aos="fade-up">
+            <span>Accesorios</span>
+            <h2>Todo para tu Mascota</h2>
+        </div>
+
+        <div class="accessories-grid">
+            <div class="accessory" data-aos="fade-up">
+                <i class="fa-solid fa-bone"></i>
+                <div>
+                    <h3>Juguetes</h3>
+                    <p>Pelotas, mordedores, cuerdas y juguetes interactivos.</p>
+                </div>
+            </div>
+
+            <div class="accessory" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-bowl-food"></i>
+                <div>
+                    <h3>Alimento Premium</h3>
+                    <p>Nutrición balanceada para todas las edades.</p>
+                </div>
+            </div>
+
+            <div class="accessory" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-shield-dog"></i>
+                <div>
+                    <h3>Collares</h3>
+                    <p>Modelos resistentes y elegantes para todas las razas.</p>
+                </div>
+            </div>
+
+            <div class="accessory" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-paw"></i>
+                <div>
+                    <h3>Camas</h3>
+                    <p>Camas ortopédicas y acolchadas para un mejor descanso.</p>
+                </div>
+            </div>
+
+            <div class="accessory" data-aos="fade-up">
+                <i class="fa-solid fa-truck"></i>
+                <div>
+                    <h3>Entrega a Domicilio</h3>
+                    <p>Recibe tus productos de forma rápida y segura.</p>
+                </div>
+            </div>
+
+            <div class="accessory" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-credit-card"></i>
+                <div>
+                    <h3>Pago Seguro</h3>
+                    <p>Aceptamos tarjetas, transferencias y efectivo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+                 GALERÍA
+    =====================================-->
+    <section id="galeria" class="gallery">
+        <div class="section-title" data-aos="fade-up">
+            <span>Galería</span>
+            <h2>Momentos Especiales en Travis Pet</h2>
+            <p>Conoce algunos de nuestros pacientes y descubre cómo cuidamos a cada mascota con cariño y profesionalismo.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="fade-up"><img src="images/galeria1.jpg" alt="Perro después del baño"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="images/galeria2.jpg" alt="Consulta veterinaria"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200"><img src="images/galeria3.jpg" alt="Baño de ozono"></div>
+            <div class="gallery-item" data-aos="fade-up"><img src="images/galeria4.jpg" alt="Corte de pelo"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="images/galeria5.jpg" alt="Perro feliz"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200"><img src="images/galeria6.jpg" alt="Veterinaria"></div>
+        </div>
+    </section>
+
+    <!--====================================
+               NUESTRO EQUIPO
+    =====================================-->
+    <section class="team">
+        <div class="section-title" data-aos="fade-up">
+            <span>Nuestro Equipo</span>
+            <h2>Especialistas que Aman a los Animales</h2>
+        </div>
+
+        <div class="team-container">
+            <div class="team-card" data-aos="flip-left">
+                <img src="images/doctor1.jpg" alt="Veterinario">
+                <h3>Dra. Sofía Martínez</h3>
+                <span>Médica Veterinaria</span>
+                <p>Especialista en medicina preventiva y cirugía general con más de 12 años de experiencia.</p>
+            </div>
+
+            <div class="team-card" data-aos="flip-left" data-aos-delay="100">
+                <img src="images/doctor2.jpg" alt="Veterinario">
+                <h3>Dr. Daniel Torres</h3>
+                <span>Cirujano Veterinario</span>
+                <p>Especialista en traumatología, radiología y procedimientos de alta complejidad.</p>
+            </div>
+
+            <div class="team-card" data-aos="flip-left" data-aos-delay="200">
+                <img src="images/doctor3.jpg" alt="Veterinario">
+                <h3>Dra. Camila Rojas</h3>
+                <span>Dermatología Veterinaria</span>
+                <p>Experta en tratamientos dermatológicos, baños medicados y cuidado del pelaje.</p>
+            </div>
+
+            <div class="team-card" data-aos="flip-left" data-aos-delay="300">
+                <img src="images/doctor4.jpg" alt="Veterinario">
+                <h3>Dr. Mateo Herrera</h3>
+                <span>Urgencias 24 Horas</span>
+                <p>Encargado del área de emergencias y hospitalización permanente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!--====================================
+            FORMULARIO DE CONTACTO
+    =====================================-->
+    <section id="contacto" class="contact">
+        <div class="section-title" data-aos="fade-up">
+            <span>Contáctanos</span>
+            <h2>Agenda una Cita</h2>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-right">
+                <h3>Información</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Av. Principal 123, Machala, Ecuador</p>
+                <p><i class="fa-solid fa-phone"></i> (+593) 099 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contacto@travispet.com</p>
+                <p><i class="fa-solid fa-clock"></i> Lunes a Domingo - 24 Horas</p>
+            </div>
+
+            <form data-aos="fade-left" onsubmit="event.preventDefault(); alert('¡Muchas gracias! Tu solicitud ha sido enviada con éxito. Nos comunicaremos contigo a la brevedad.');">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="tel" placeholder="Número de teléfono">
+                <select required>
+                    <option value="">Seleccione un servicio</option>
+                    <option>Consulta General</option>
+                    <option>Baño Regular</option>
+                    <option>Baño de Ozono</option>
+                    <option>Corte de Pelo</option>
+                    <option>Vacunación</option>
+                    <option>Emergencia</option>
+                </select>
+                <textarea rows="6" placeholder="Escribe tu mensaje"></textarea>
+                <button type="submit" class="btn">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <!--====================================
+                    UBICACIÓN
+    =====================================-->
+    <section class="location">
+        <div class="section-title" data-aos="fade-up">
+            <span>Ubicación</span>
+            <h2>Visítanos</h2>
+            <p>Estamos listos para atenderte con el mejor servicio veterinario.</p>
+        </div>
+
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps?q=Machala,Ecuador&output=embed"
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+             frame>
+        </div>
+    </section>
+
+    <!--====================================
+                    BLOG
+    =====================================-->
+    <section class="blog">
+        <div class="section-title" data-aos="fade-up">
+            <span>Consejos</span>
+            <h2>Blog Veterinario</h2>
+        </div>
+
+        <div class="blog-container">
+            <article class="blog-card" data-aos="fade-up">
+                <img src="images/blog1.jpg" alt="">
+                <h3>¿Cada cuánto debo bañar a mi perro?</h3>
+                <p>Descubre la frecuencia ideal según la raza, edad y tipo de pelaje.</p>
+                <a href="#">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/blog2.jpg" alt="">
+                <h3>Importancia de las vacunas</h3>
+                <p>Mantén protegida a tu mascota frente a enfermedades comunes.</p>
+                <a href="#">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+
+            <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/blog3.jpg" alt="">
+                <h3>Alimentos que nunca deben comer</h3>
+                <p>Algunos alimentos pueden ser muy peligrosos para perros y gatos.</p>
+                <a href="#">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+        </div>
+    </section>
+
+    <!--====================================
+              BOTÓN WHATSAPP
+    =====================================-->
+    <a href="https://wa.me/593991234567" class="whatsapp-btn" target="_blank" aria-label="Chat en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!--====================================
+            BOTÓN VOLVER ARRIBA
+    =====================================-->
+    <button id="scrollTop" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!--====================================
+                    FOOTER
+    =====================================-->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h2>Travis Pet</h2>
+                <p>Brindamos atención veterinaria, spa canino y servicios especializados con calidad, tecnología y mucho amor por las mascotas.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#veterinaria">Consulta Veterinaria</a></li>
+                    <li><a href="#spa">Baño Regular</a></li>
+                    <li><a href="#spa">Baño de Ozono</a></li>
+                    <li><a href="#spa">Peluquería</a></li>
+                    <li><a href="#servicios">Vacunación</a></li>
+                    <li><a href="#veterinaria">Rayos X</a></li>
+                    <li><a href="#veterinaria">Hospitalización</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Horarios</h3>
+                <p><strong>Lunes - Domingo</strong></p>
+                <p>24 Horas</p>
+                <p style="margin-top: 10px; color: var(--secondary); font-weight: 600;">Emergencias Permanentes</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p><i class="fa-solid fa-location-dot" style="margin-right:5px;"></i> Av. Principal 123</p>
+                <p><i class="fa-solid fa-phone" style="margin-right:5px;"></i> (+593) 099 123 4567</p>
+                <p><i class="fa-solid fa-envelope" style="margin-right:5px;"></i> contacto@travispet.com</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Travis Pet | Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library Script -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Inicialización de Animaciones AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Lógica de Menú Responsive Móvil
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            const icon = navToggle.querySelector('i');
+            if(navMenu.classList.contains('open')) {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                navToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+                
+                // Actualizar clase activa
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Mostrar / Ocultar botón Volver Arriba
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
